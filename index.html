@@ -225,7 +225,7 @@ footer .gingham { height: 22px; margin-bottom: 1.25rem; }
 <main class="wrap">
   <section aria-labelledby="pick">
     <h2 id="pick">Will you be joining us?</h2>
-    <p class="lede">Reserve your bed for the weekend of October 7 to 10 with a flat $750 fee, paid below.</p>
+    <p class="lede">Reserve your bed for all 3 days of the weekend, with breakfast and dinner included, for $750.</p>
     <div class="panel">
       <p class="hint" style="margin:0 0 1rem">Payment goes to us since Villa Pitiana doesn't have a good online payment option!</p>
       <div class="row">
@@ -254,16 +254,11 @@ footer .gingham { height: 22px; margin-bottom: 1.25rem; }
           <div><b>Venmo</b><small id="vm-note">Opens Venmo with your total and note filled in</small></div>
           <a class="btn" id="vm" href="#" target="_blank" rel="noopener">Pay with Venmo</a>
         </div>
-        <div class="method">
-          <div><b>Zelle</b><small id="zl-note">Send from your bank's app</small></div>
-          <button type="button" class="btn ghost" id="zl">Copy Zelle details</button>
-        </div>
       </div>
 
       <div class="note-box">Please put this in the payment note so we can match it to you:<br><code id="note">1 bed, Oct 7–10</code>
         <div style="margin-top:.6rem"><button type="button" class="btn ghost" id="copy-note">Copy note</button> <span id="copied" role="status" style="margin-left:.5rem;font-size:.85rem;color:var(--olive)"></span></div>
       </div>
-      <p class="hint">Not sure of your plans yet? No problem. Come back to this page any time before the deadline we send with the invitation.</p>
     </div>
   </section>
 
@@ -286,10 +281,8 @@ footer .gingham { height: 22px; margin-bottom: 1.25rem; }
 /* ---- Fill these in, then republish. Leave a value empty to show that method as "coming soon". ---- */
 var CONFIG = {
   fee: 750,                    /* flat fee per bed */
-  recipient: "Griffin Seifert",        /* name guests will see on the payment */
-  paypalMe: "GriffinSeifert530",                /* the part after paypal.me/ */
-  venmo: "Griffin-Seifert",                   /* Venmo username, no @ */
-  zelle: "435-655-5409"                    /* email or phone registered with Zelle */
+  paypalMe: "SeifertOrtlieb27",                /* the part after paypal.me/ */
+  venmo: "Seifert_Ortlieb_wedding"          /* Venmo username, no @ */
 };
 
 (function () {
@@ -298,7 +291,7 @@ var CONFIG = {
   var sumEl = document.getElementById('sum');
   var calcEl = document.getElementById('calc');
   var noteEl = document.getElementById('note');
-  var pp = document.getElementById('pp'), vm = document.getElementById('vm'), zl = document.getElementById('zl');
+  var pp = document.getElementById('pp'), vm = document.getElementById('vm');
   var copiedEl = document.getElementById('copied');
 
   function money(n) { return '$' + n.toLocaleString('en-US'); }
@@ -320,12 +313,8 @@ var CONFIG = {
     var vmReady = !!CONFIG.venmo;
     setLink(pp, 'https://www.paypal.me/' + encodeURIComponent(CONFIG.paypalMe) + '/' + total + 'USD', ppReady);
     setLink(vm, 'https://venmo.com/' + encodeURIComponent(CONFIG.venmo) + '?txn=pay&amount=' + total + '&note=' + encodeURIComponent(note), vmReady);
-    document.getElementById('pp-note').textContent = CONFIG.paypalMe ? 'Pays ' + CONFIG.recipient + ' · total filled in' : 'Coming soon';
-    document.getElementById('vm-note').textContent = CONFIG.venmo ? 'Pays ' + CONFIG.recipient + ' (@' + CONFIG.venmo + ') · total and note filled in' : 'Coming soon';
-    document.getElementById('zl-note').textContent = CONFIG.zelle ? 'Send ' + money(total) + ' to ' + CONFIG.zelle : 'Coming soon';
-    zl.setAttribute('aria-disabled', CONFIG.zelle ? 'false' : 'true');
-    zl.style.opacity = CONFIG.zelle ? '' : '.45';
-    zl.style.pointerEvents = CONFIG.zelle ? '' : 'none';
+    document.getElementById('pp-note').textContent = CONFIG.paypalMe ? '@' + CONFIG.paypalMe + ' · total filled in' : 'Coming soon';
+    document.getElementById('vm-note').textContent = CONFIG.venmo ? '@' + CONFIG.venmo + ' · total and note filled in' : 'Coming soon';
   }
 
   function copyText(text, label) {
@@ -347,7 +336,6 @@ var CONFIG = {
   document.getElementById('minus').addEventListener('click', function () { party = Math.max(1, party - 1); partyEl.textContent = party; update(); });
   document.getElementById('plus').addEventListener('click', function () { party = Math.min(10, party + 1); partyEl.textContent = party; update(); });
   document.getElementById('copy-note').addEventListener('click', function () { copyText(noteEl.textContent, 'Note'); });
-  zl.addEventListener('click', function () { copyText(CONFIG.zelle, 'Zelle details'); });
   update();
 })();
 </script>
